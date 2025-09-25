@@ -1,0 +1,24 @@
+<ul>
+  <ng-container *ngFor="let item of getTreeKeys()">
+    <li>
+      {{item}}
+      <ul>
+        <!-- <li *ngFor="let i of getDynamicKeys(newTree[item])">{{i}}</li> -->
+        <ng-container *ngIf="getObjectType(newTree[item]) === 'object'">
+          <ng-template *ngTemplateOutlet="recursiveList; context:{$implicit:newTree[item]}"></ng-template>
+        </ng-container>
+      </ul>
+    </li>
+  </ng-container>
+
+  </ul>
+  <ng-template #recursiveList let-obj>
+    <ul>
+      <li *ngFor="let key of getDynamicKeys(obj)">
+        {{ key }}
+        <ng-container *ngIf="obj[key] && getObjectType(obj[key]) === 'object'">
+          <ng-container *ngTemplateOutlet="recursiveList; context:{ $implicit: obj[key] }"></ng-container>
+        </ng-container>
+      </li>
+    </ul>
+  </ng-template>
